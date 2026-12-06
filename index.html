@@ -532,8 +532,14 @@ select:focus, input:focus { outline: none; border-color: var(--rose); box-shadow
   background: linear-gradient(180deg, #f0fdf4 0%, var(--bg) 78%);
 }
 .cpa-card.bst .cpa-visual { background: #f7f2ec; }
-.cpa-card.bst .cpa-tag { color: #047857; }
-.cpa-card.bst.has-photo .cpa-tag { color: #fff; background: rgba(6, 78, 59, .82); }
+.cpa-card.bst .cpa-tag,
+.cpa-card.bst.has-photo .cpa-tag {
+  position: static; display: inline-block; z-index: auto;
+  color: #fff; background: #0f766e; border-radius: 7px; padding: 4px 8px;
+  font-size: 10px; line-height: 1.3; letter-spacing: .08em; margin: 0 0 7px;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.cpa-card.bst .cpa-tag { color: #fff; }
 .cpa-card.bst .cpa-cta { background: #0f766e; }
 .cpa-card.bst .cpa-note { color: var(--muted); }
 @media (prefers-color-scheme: dark) {
@@ -542,8 +548,8 @@ select:focus, input:focus { outline: none; border-color: var(--rose); box-shadow
     background: linear-gradient(180deg, rgba(52, 211, 153, .13) 0%, var(--bg) 78%);
   }
   .cpa-card.bst .cpa-visual { background: #12161d; }
-  .cpa-card.bst .cpa-tag { color: #6ee7b7; }
-  .cpa-card.bst.has-photo .cpa-tag { color: #06281f; background: rgba(167, 243, 208, .9); }
+  .cpa-card.bst .cpa-tag,
+  .cpa-card.bst.has-photo .cpa-tag { color: #06281f; background: rgba(167, 243, 208, .92); }
   .cpa-card.bst .cpa-cta { background: #0d9488; }
 }
 
@@ -2919,12 +2925,11 @@ var SITE_CONFIG = {
     var visual = hasImg ?
       '<span class="cpa-visual">' +
         '<img class="cpa-photo" src="' + img + '" width="1024" height="394" alt="베이비시터 자격증 과정 소개 이미지" loading="lazy" decoding="async">' +
-        '<span class="cpa-tag">AD · 자격증/부업</span>' +
       '</span>' : '';
     return '<section class="cpa-slot" aria-label="광고 · 베이비시터 자격증">' +
       '<a class="cpa-card bst' + (hasImg ? ' has-photo' : '') + '" id="cpaBst" href="' + attrUrl(url) + '" target="_blank" rel="noopener sponsored">' + visual +
       '<span class="cpa-body">' +
-        (hasImg ? '' : '<span class="cpa-tag">AD · 자격증/부업</span>') +
+        '<span class="cpa-tag">AD · 자격증/부업</span>' +
         '<span class="cpa-head">2027년, 아이 돌보는 일로 새 출발</span>' +
         '<span class="cpa-title">베이비시터 자격증 과정</span>' +
         '<span class="cpa-desc">아이를 돌보는 일을 배워 보고 싶다면, 과정과 상담 안내를 먼저 확인해 보세요.</span>' +
