@@ -1013,6 +1013,19 @@ details.more .block:last-child { margin-bottom: 0; }
   .mh-v { font-size: 15px; }
   .pil-glyph { font-size: 21px; }
 }
+.dcard { position: relative; }
+.dcard.now { border-color: var(--rose); background: var(--rose-soft); }
+.dc-now {
+  position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; font-weight: 800; letter-spacing: .02em;
+  color: #fff; background: var(--rose); padding: 1px 7px; border-radius: 999px;
+  white-space: nowrap;
+}
+.daeun-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.dn-k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.dn-v { font-size: 19px; font-weight: 800; color: var(--rose-d); letter-spacing: -0.03em; }
+.dn-age { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.daeun-sub { font-size: 11.5px; color: var(--faint); margin: 0 0 12px; line-height: 1.5; }
 
 </style>
 </head>
@@ -2605,16 +2618,24 @@ var SITE_CONFIG = {
 
   function renderDaeun(s) {
     var du = s.daeun;
-    var html = '<div class="daeun-head">' + du.startAge + '세부터 10년마다 바뀌는 흐름</div>' +
+    var nowAge = 2027 - s.year;
+    var curIdx = 0;
+    du.list.forEach(function (d, i) { if (d.age <= nowAge) curIdx = i; });
+    var cur = du.list[curIdx];
+    var html = '<div class="daeun-head"><span class="dn-k">지금 사는 흐름</span>' +
+        '<b class="dn-v">' + cur.name + '</b><span class="dn-age">' + cur.age + '세~</span></div>' +
+      '<div class="daeun-sub">' + du.startAge + '세부터 10년마다 바뀌는 흐름 · 옆으로 넘기면 다음 흐름이 보여요</div>' +
       '<div class="daeun-strip">';
     du.list.forEach(function (d, i) {
-      html += '<div class="dcard' + (i === 0 ? ' first' : '') + '">' +
+      var now = i === curIdx;
+      html += '<div class="dcard' + (now ? ' now' : '') + '">' +
+        (now ? '<span class="dc-now">지금</span>' : '') +
         '<div class="dc-age">' + d.age + '세~</div>' +
         '<div class="dc-name">' + d.name + '</div>' +
         '<div class="dc-sip">' + sipEasy(d.stemSip) + '</div>' +
         '</div>';
     });
-    html += '</div><p class="table-note scroll-hint">옆으로 넘기면 다음 대운이 보입니다 · 10년마다 큰 흐름이 바뀌고, 지금 사는 흐름이 가장 굵게 표시돼요.</p>';
+    html += '</div>';
     return html;
   }
 
@@ -3121,6 +3142,7 @@ var SITE_CONFIG = {
     box.classList.add('on');
     $('#formPanel').classList.add('collapsed');
     bindResultEvents();
+    centerDaeun();
     try {
       var q = 'saju.last';
       if (window.localStorage) localStorage.setItem(q, JSON.stringify({
@@ -3176,6 +3198,14 @@ var SITE_CONFIG = {
         toast('지금은 예시 화면이에요. 상품 링크는 파트너스 딥링크로 연결할 자리입니다.');
       });
     });
+  }
+
+  function centerDaeun() {
+    var strip = document.querySelector('.daeun-strip');
+    var now = document.querySelector('.dcard.now');
+    if (!strip || !now) return;
+    var sr = strip.getBoundingClientRect(), cr = now.getBoundingClientRect();
+    strip.scrollLeft += (cr.left - sr.left) - (strip.clientWidth - cr.width) / 2;
   }
 
   function openForm() {
