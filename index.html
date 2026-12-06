@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <title>광화문 이마 신도령의 부자운세 · 2027 재물운</title>
-<meta name="description" content="대한민국 최고 부자터, 광화문 이마의 기운으로 보는 2027 재물운. 생년월일 하나로 재물운 점수와 로또번호 6개를 1분 만에 바로.">
+<meta name="description" content="광화문 이마 신도령이 풀어주는 2027 재물운. 생년월일 하나로 재물운 점수와 행운 숫자까지 1분 만에 확인하세요.">
 <meta property="og:title" content="광화문 이마 신도령의 부자운세 · 2027 재물운">
-<meta property="og:description" content="광화문 이마 신도령이 뽑아준 내 부자운세와 로또번호 6개. 2027 재물운 점수부터 지금 바로 확인하세요.">
+<meta property="og:description" content="광화문 이마 신도령이 풀어준 내 2027 부자운세. 재물운 점수와 행운 숫자까지 지금 바로 확인하세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="광화문 이마 신도령의 부자운세 · 2027 재물운">
-<meta name="twitter:description" content="광화문 이마 신도령이 뽑아준 내 부자운세와 로또번호 6개. 2027 재물운 점수부터 지금 바로.">
+<meta name="twitter:description" content="광화문 이마 신도령이 풀어준 내 2027 부자운세. 재물운 점수와 행운 숫자까지 지금 바로 확인하세요.">
 <style>
 /* ============================================================
-   2027 정미년 · 사주 로또 — 클린 모던 UI
+   2027 정미년 · 사주 행운 숫자 — 클린 모던 UI
    화이트 + 라이트 그레이 카드 · 딥 로즈 포인트 · 높은 가독성
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
@@ -607,6 +607,7 @@ html.modal-open, html.modal-open body { overflow: hidden; }
 .prompt-line a { color: var(--rose); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--rose-line); }
 .foot { padding: 18px 0 calc(34px + env(safe-area-inset-bottom)); text-align: center; color: var(--faint); font-size: 11.5px; letter-spacing: .01em; }
 .foot .rule { width: 24px; height: 2px; border-radius: 2px; background: var(--line); margin: 0 auto 12px; }
+.foot-info { font-size: 10.5px; line-height: 1.9; color: var(--faint); margin: 8px 0 0; word-break: keep-all; }
 
 /* ---------- 복사용 텍스트 ---------- */
 .copy-box { margin: 0 0 18px; }
@@ -821,7 +822,7 @@ html.modal-open, html.modal-open body { overflow: hidden; }
 .cp-notice { font-size: 10.5px; color: var(--muted); line-height: 1.7; margin: 10px 2px 0; letter-spacing: -0.01em; }
 .cp-notice b { color: var(--ink-2); font-weight: 700; }
 
-/* ---------- 내 사주 맞춤 로또번호 ---------- */
+/* ---------- 이번 주 행운 숫자 ---------- */
 .sec.feature { margin: 0 0 16px; }
 .sec.feature .sec-head { align-items: center; gap: 8px; margin-bottom: 10px; }
 .sec.feature .feat-emoji { font-size: 19px; line-height: 1; }
@@ -831,18 +832,16 @@ html.modal-open, html.modal-open body { overflow: hidden; }
 .lt-date { font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; }
 .lt-badge { font-size: 10.5px; font-weight: 700; color: var(--rose-d); background: var(--rose-soft); border: 1px solid var(--rose-line); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
 .balls { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 14px; }
-.ball {
-  width: 44px; height: 44px; border-radius: 50%;
+.hnum {
+  min-width: 46px; height: 46px; padding: 0 10px; border-radius: 14px;
   display: grid; place-items: center;
-  font-size: 17px; font-weight: 800;
+  background: var(--card);
+  border: 1.5px solid var(--rose-line);
+  color: var(--rose-d);
+  font-size: 18px; font-weight: 800;
   letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, .06);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .03);
 }
-.ball.c1 { background: #fbc400; color: #3b2a00; }
-.ball.c2 { background: #69c8f2; color: #08283a; }
-.ball.c3 { background: #ff7272; color: #fff; }
-.ball.c4 { background: #a3a3a3; color: #fff; }
-.ball.c5 { background: #b0d840; color: #243000; }
 .lt-tip { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); margin: 0 0 10px; }
 .lt-tip span { display: inline-block; font-size: 11px; font-weight: 700; color: var(--rose-d); background: var(--rose-soft); border: 1px solid var(--rose-line); padding: 3px 8px; border-radius: 999px; margin-right: 7px; vertical-align: 1px; letter-spacing: 0; }
 .lt-why { font-size: 13px; color: var(--ink-2); line-height: 1.65; background: var(--bg-soft); border-left: 0; border-radius: 12px; padding: 11px 12px; margin: 0 0 12px; }
@@ -850,15 +849,6 @@ html.modal-open, html.modal-open body { overflow: hidden; }
 .lt-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .lt-actions .ghost { flex: 0 0 auto; padding: 10px 15px; font-size: 13px; border-radius: 999px; background: var(--bg-soft); }
 .lt-hint { font-size: 11px; color: var(--faint); line-height: 1.5; }
-.lt-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 10.5px; color: var(--faint); padding-top: 10px; border-top: 1px solid var(--line-2); }
-.lt-legend span { display: inline-flex; align-items: center; gap: 4px; }
-.lt-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.lt-legend i.c1 { background: #fbc400; }
-.lt-legend i.c2 { background: #69c8f2; }
-.lt-legend i.c3 { background: #ff7272; }
-.lt-legend i.c4 { background: #a3a3a3; }
-.lt-legend i.c5 { background: #b0d840; }
-.lt-legend-t { margin-left: auto; opacity: .85; }
 .lt-note { font-size: 11px; color: var(--faint); line-height: 1.65; margin: 8px 0 0; }
 
 /* ---------- 넓은 화면 ---------- */
@@ -1172,14 +1162,14 @@ details.more .block:last-child { margin-bottom: 0; }
     <div class="hero-copy">
       <div class="hero-kicker">2027 정미년 · 부자운세</div>
       <h1 class="hero-title">광화문 이마 신도령의<br><em>부자운세</em> · 사주로 보는 행운숫자</h1>
-      <p class="hero-sub">대한민국 최고 부자터, 광화문 이마의 기운으로 푸는 2027 재물운. 생년월일 하나로 재물운 점수부터 내 사주 맞춤 로또번호 추천까지 1분이면 끝나요.</p>
+      <p class="hero-sub">광화문 이마 신도령이 풀어주는 2027 재물운. 생년월일 하나로 재물운 점수와 행운 숫자까지 1분 만에 확인하세요.</p>
     </div>
   </section>
 
   <section class="form-panel" id="formPanel">
     <div class="form-head">
       <h2>생년월일만 알려주세요</h2>
-      <p>만세력 100% 기기 안에서 계산 · 로그인 없이 바로</p>
+      <p>입력한 정보는 내 기기 안에서만 계산돼요 · 로그인 없이 바로</p>
     </div>
     <form id="sajuForm" class="form-grid" autocomplete="off">
       <div class="field full">
@@ -1214,7 +1204,9 @@ details.more .block:last-child { margin-bottom: 0; }
 
   <div id="result"></div>
 
-  <div class="foot"><div class="rule"></div>광화문 이마 신도령 · 2027 정미년 · 전통 만세력 기준</div>
+  <div class="foot"><div class="rule"></div>광화문 이마 신도령 · 2027 정미년 · 전통 만세력 기준
+    <p class="foot-info">문의: iyu50720@gmail.com<br>입력한 생년월일은 서버로 전송되지 않고 내 기기에만 저장됩니다.<br>재미와 참고용 콘텐츠입니다.</p>
+  </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1712,7 +1704,7 @@ var SITE_CONFIG = {
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  /* ---------------- 사주 로또 행운번호 (날짜+사주 시드) ---------------- */
+  /* ---------------- 사주 행운 숫자 (날짜+사주 시드) ---------------- */
   function hashStr(str) {
     var h = 2166136261 >>> 0, i;
     for (i = 0; i < str.length; i++) {
@@ -2287,7 +2279,7 @@ var SITE_CONFIG = {
 <script>
 /* ============================================================
    화면 렌더링 · 폼 · 공유 · 결과 이미지
-   - 상단(재물운 점수 · 로또)은 그대로
+   - 상단(재물운 점수 · 행운 숫자)은 그대로
    - 일주 카드부터 아래는 쉬운 말 + 그림·그래프 중심
    ============================================================ */
 (function () {
@@ -2407,7 +2399,7 @@ var SITE_CONFIG = {
     return '<span class="eico ' + (cls || '') + ' el' + i + '">' + EL_ICON[i] + '</span>';
   }
 
-  /* ---------------- 오늘의 사주 로또 ---------------- */
+  /* ---------------- 오늘의 행운 숫자 ---------------- */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   function todayInfo() {
@@ -2429,9 +2421,8 @@ var SITE_CONFIG = {
     var res = S.lotto({ key: key, luckyDigits: digits, round: round || 0 });
     return { nums: res.nums, matched: res.matched, digits: digits, lack: lack, t: t };
   }
-  function ballClass(n) { return n <= 10 ? 'c1' : n <= 20 ? 'c2' : n <= 30 ? 'c3' : n <= 40 ? 'c4' : 'c5'; }
   function ballsHtml(L) {
-    return L.nums.map(function (n) { return '<span class="ball ' + ballClass(n) + '">' + n + '</span>'; }).join('');
+    return L.nums.map(function (n) { return '<span class="hnum">' + n + '</span>'; }).join('');
   }
   function whyHtml(L) {
     var matched = L.matched && L.matched.length ? ' — ' + L.matched.join('·') + '가 그 끝수예요.' : '.';
@@ -2443,27 +2434,22 @@ var SITE_CONFIG = {
     return '<div class="lotto-card">' +
       '<div class="lt-top">' +
         '<span class="lt-date">' + L.t.label + ' · ' + L.t.gz + '일</span>' +
-        '<span class="lt-badge">6 / 45</span>' +
+        '<span class="lt-badge">행운 숫자</span>' +
       '</div>' +
       '<div class="balls" id="lottoBalls">' + ballsHtml(L) + '</div>' +
       '<p class="lt-tip"><span>신도령 왈 · 오늘의 횡재운</span>' + D.LOTTO_TIP[L.lack] + '</p>' +
       '<p class="lt-why" id="lottoWhy">' + whyHtml(L) + '</p>' +
       '<div class="lt-actions">' +
         '<button class="ghost" id="btnLotto" type="button">🎲 다른 조합 받기</button>' +
-        '<span class="lt-hint">같은 날 같은 회차는 같은 번호 · 탭할 때마다 새 조합</span>' +
+        '<span class="lt-hint">같은 날 같은 사주는 같은 숫자 · 탭할 때마다 새 조합</span>' +
       '</div>' +
-      '<div class="lt-legend">' +
-        '<span><i class="c1"></i>1~10</span><span><i class="c2"></i>11~20</span><span><i class="c3"></i>21~30</span>' +
-        '<span><i class="c4"></i>31~40</span><span><i class="c5"></i>41~45</span>' +
-        '<span class="lt-legend-t">동행복권 공 색상</span>' +
-      '</div>' +
-      '<p class="lt-note">매주 토요일 20:35 추첨 · 날짜와 사주로 뽑는 재미용 번호입니다. 당첨을 보장하지 않습니다.</p>' +
+      '<p class="lt-note">날짜와 사주로 뽑는 재미용 숫자입니다.</p>' +
       '</div>';
   }
 
   function renderLottoSection(s) {
     return '<section class="sec feature">' +
-      '<div class="sec-head"><span class="feat-emoji" aria-hidden="true">🎱</span><h3 class="sec-title">내 사주 맞춤 로또번호 추천</h3></div>' +
+      '<div class="sec-head"><h3 class="sec-title">이번 주 행운 숫자</h3></div>' +
       '<div class="sec-body">' + renderLotto(s) + '</div>' +
       '</section>';
   }
@@ -2871,6 +2857,7 @@ var SITE_CONFIG = {
       '<div class="as-head"><span class="ad-tag">AD</span><span class="as-title">12월 제철 장보기</span>' +
         '<span class="as-src">쿠팡 파트너스</span></div>' +
       '<div class="as-grid">' + cards + '</div>' +
+      '<p class="cp-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' +
       '</section>';
   }
 
@@ -2966,7 +2953,7 @@ var SITE_CONFIG = {
 
     html += '<div class="share-row">' +
       '<button class="primary" id="btnCard" type="button">결과 이미지 저장 · PNG<small>1080×1350 카드로 저장/공유</small></button>' +
-      '<button class="kakao" id="btnKakao" type="button">💬 카카오톡 공유하기<small>일주·재물운 점수·로또번호를 한 번에</small></button>' +
+      '<button class="kakao" id="btnKakao" type="button">💬 카카오톡 공유하기<small>일주·재물운 점수·행운 숫자를 한 번에</small></button>' +
       '<button class="ghost" id="btnCopy" type="button">텍스트 복사</button>' +
       '<button class="ghost" id="btnEdit" type="button">입력 수정</button>' +
       '</div>' +
@@ -2976,7 +2963,7 @@ var SITE_CONFIG = {
       '</div>' +
       '<p class="disclaimer">광화문 이마 신도령의 부자운세는 전통 해석을 바탕으로 한 재미와 참고용 콘텐츠입니다. 의료·투자·법률 등 중요한 결정의 근거로 쓰지 마세요.<br>' +
       '만세력 계산: 입춘 기준 년주, 24절기 절입 기준 월주, 율리우스일 기반 60갑자 일주 · 한국 표준시(UTC+9) 기준</p>' +
-      '<p class="prompt-line"><a href="prompt:방금 받은 내 2027 재물운과 로또번호, 더 자세히 풀어줘">이 재물운과 번호, 더 자세히 물어보기 →</a></p>';
+      '<p class="prompt-line"><a href="prompt:방금 받은 내 2027 재물운과 행운 숫자, 더 자세히 풀어줘">이 재물운과 번호, 더 자세히 물어보기 →</a></p>';
 
     return html;
   }
@@ -3007,9 +2994,9 @@ var SITE_CONFIG = {
     lines.push('· 한 줄 요약: ' + se.mpoint);
     lines.push('· 내 돈그릇: ' + v.name + ' — ' + v.line);
     lines.push('· 돈 들어오는 달: ' + bestNames + ' (돈이 가장 크게 트이는 달)');
-    lines.push('· 내 사주 맞춤 로또번호: ' + L.nums.join(' '));
+    lines.push('· 이번 주 행운 숫자: ' + L.nums.join(' '));
     lines.push('');
-    lines.push('나도 내 사주 재물운·로또번호 보기 👉 ' + shareLink());
+    lines.push('나도 내 사주 재물운·행운 숫자 보기 👉 ' + shareLink());
     return lines.join('\n');
   }
 
@@ -3077,7 +3064,7 @@ var SITE_CONFIG = {
       nums: L.nums,
       line: s.ilju.name + '일주 (' + v.name + ') · 2027 재물운 ' + sc.money + '점 (' + moneyGrade(sc.money) + ')',
       sub: se.mpoint + ' · 돈 들어오는 달 ' + bestNames,
-      nums_line: '내 사주 맞춤 로또번호 ' + L.nums.join(' ')
+      nums_line: '이번 주 행운 숫자 ' + L.nums.join(' ')
     };
   }
 
@@ -3311,27 +3298,24 @@ var SITE_CONFIG = {
     x.fillStyle = SOFT; rr(76, sy, W - 152, sh, 22); x.fill();
     x.strokeStyle = '#eef2f6'; x.lineWidth = 1.5; x.stroke();
     x.fillStyle = MUTED; x.font = '700 19px ' + SANS;
-    x.fillText('내 사주 맞춤 로또번호 추천', 104, sy + 34);
+    x.fillText('이번 주 행운 숫자', 104, sy + 34);
     x.fillStyle = FAINT; x.font = '500 17px ' + SANS; x.textAlign = 'right';
     x.fillText(L.t.label + ' ' + L.t.gz + '일', W - 104, sy + 34);
     x.textAlign = 'left';
-    var ballColors = ['#fbc400', '#69c8f2', '#ff7272', '#a3a3a3', '#b0d840'];
-    var textColors = ['#3b2a00', '#08283a', '#ffffff', '#ffffff', '#243000'];
-    var bxx = 128;
+    var chipW = 54, chipH = 54, chipGap = 14, chipX = 104, chipY = sy + 64;
     L.nums.forEach(function (n) {
-      var k = n <= 10 ? 0 : n <= 20 ? 1 : n <= 30 ? 2 : n <= 40 ? 3 : 4;
-      x.beginPath(); x.arc(bxx, sy + 96, 26, 0, Math.PI * 2);
-      x.fillStyle = ballColors[k]; x.fill();
-      x.fillStyle = textColors[k];
-      x.font = '800 21px ' + SANS; x.textAlign = 'center';
-      x.fillText(String(n), bxx, sy + 104);
+      x.fillStyle = '#ffffff'; rr(chipX, chipY, chipW, chipH, 14); x.fill();
+      x.strokeStyle = '#fecdd3'; x.lineWidth = 2; x.stroke();
+      x.fillStyle = ROSE;
+      x.font = '800 23px ' + SANS; x.textAlign = 'center';
+      x.fillText(String(n), chipX + chipW / 2, chipY + 35);
       x.textAlign = 'left';
-      bxx += 66;
+      chipX += chipW + chipGap;
     });
 
     /* 바닥 */
     x.fillStyle = FAINT; x.font = '500 20px ' + SANS; x.textAlign = 'center';
-    x.fillText('광화문 이마 신도령 · 대한민국 최고 부자터 · 2027 정미년', W / 2, 1298);
+    x.fillText('광화문 이마 신도령 · 2027 정미년', W / 2, 1298);
     x.textAlign = 'left';
 
     return cv;
