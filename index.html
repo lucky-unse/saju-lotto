@@ -3150,7 +3150,6 @@ var SITE_CONFIG = {
         h: input.hourKnown ? input.hour : -1, g: input.gender, n: input.name
       }));
     } catch (e) { }
-    try { localStorage.setItem('saju.autoload', '1'); } catch (e) { }
     if (!noScroll) {
       setTimeout(function () {
         var anchor = document.querySelector('.hero-card') || box;
@@ -3225,9 +3224,8 @@ var SITE_CONFIG = {
       var gr = document.querySelector('input[name="gender"][value="' + (v.g === 'F' ? 'F' : 'M') + '"]');
       if (gr) gr.checked = true;
       $('#fName').value = v.n || '';
-      var auto = window.localStorage.getItem('saju.autoload');
-      var inp = readForm();
-      if (auto === '1' && inp) showResult(inp, true);
+      /* 첫 화면은 언제나 입력 화면. 이전 조회 결과로 자동 이동하지 않는다. */
+      try { localStorage.removeItem('saju.autoload'); } catch (e2) { }
     } catch (e) { }
   }
 
@@ -3247,6 +3245,8 @@ var SITE_CONFIG = {
     });
   }
 
+  try { if (window.history && 'scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+
   document.addEventListener('DOMContentLoaded', function () {
     fillSelects();
     initAds();
@@ -3259,6 +3259,8 @@ var SITE_CONFIG = {
       showResult(input);
     });
     restore();
+    /* 새로고침·재방문 때도 늘 첫 페이지(신도령 + 입력 화면) 맨 위에서 시작 */
+    try { window.scrollTo(0, 0); } catch (e) { }
     if (kakaoKey() && isHttp()) loadKakao().catch(function () { /* 탭할 때 다시 시도 */ });
   });
 })();
