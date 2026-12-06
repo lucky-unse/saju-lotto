@@ -124,13 +124,6 @@ small { font-size: inherit; }
   font-style: normal; font-weight: 600; font-size: 11.5px; color: var(--faint);
   letter-spacing: .02em; padding-left: 2px;
 }
-#adToggle {
-  border: 1px solid var(--line); background: var(--bg-soft); color: var(--muted);
-  font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: .01em;
-  padding: 7px 12px; border-radius: 999px; cursor: pointer;
-  transition: color .15s ease, border-color .15s ease, background .15s ease;
-}
-#adToggle[aria-pressed="true"] { color: var(--rose); border-color: var(--rose-line); background: var(--rose-soft); }
 
 /* ---------- 히어로 ---------- */
 .hero {
@@ -420,19 +413,58 @@ select:focus, input:focus { outline: none; border-color: var(--rose); box-shadow
 }
 .affiliate em { font-style: normal; font-size: 11px; font-weight: 500; color: var(--faint); letter-spacing: .01em; }
 
-/* ---------- 광고 자리 ---------- */
-.ad-slot {
-  display: none; border: 1px dashed var(--line); border-radius: 16px;
-  padding: 20px 14px; text-align: center; margin: 4px 0 16px;
-  background: var(--bg-soft); color: var(--muted);
+/* ---------- 광고 카드 (쿠팡 파트너스 · 제일법무사 CPA) ---------- */
+.best-card {
+  margin: 22px 0 18px; padding: 18px 16px 15px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--bg); box-shadow: var(--shadow);
 }
-body.ads-on .ad-slot { display: block; }
-.ad-kicker { font-size: 10px; font-weight: 700; letter-spacing: .24em; color: var(--faint); }
-.ad-main { font-size: 13.5px; color: var(--ink-2); margin: 5px 0 2px; }
-.ad-sub { font-size: 11.5px; color: var(--faint); }
-.ad-slot.slim { padding: 13px 14px; }
-.ad-slot.ad-link { text-decoration: none; color: inherit; cursor: pointer; }
-.ad-slot.ad-link .ad-sub { color: var(--rose); font-weight: 600; }
+.best-card .sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.best-card .best-emoji { font-size: 18px; line-height: 1; }
+.best-card .sec-title { font-size: 16.5px; margin: 0; }
+.best-sub { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 0 0 14px; }
+.bp-list { display: grid; gap: 8px; }
+.bp-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 11px; border-radius: 14px;
+  border: 1px solid var(--line-2); background: var(--bg-soft);
+  text-decoration: none; color: inherit;
+  transition: border-color .15s ease, background .15s ease;
+}
+.bp-item:hover { border-color: var(--rose-line); background: var(--rose-soft); }
+.bp-thumb {
+  flex: 0 0 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 20px;
+  background: var(--bg); border: 1px solid var(--line-2);
+}
+.bp-body { min-width: 0; flex: 1 1 auto; display: block; }
+.bp-name {
+  display: block; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.bp-meta { display: block; font-size: 10.5px; color: var(--faint); margin: 3px 0 2px; }
+.bp-price { display: flex; align-items: baseline; gap: 6px; }
+.bp-price b { font-size: 13.5px; font-weight: 800; color: var(--rose-d); letter-spacing: -0.01em; }
+.bp-off { font-style: normal; font-size: 12px; font-weight: 800; color: var(--rose); }
+.bp-old { font-size: 11px; color: var(--faint); }
+.bp-go { flex: 0 0 auto; font-size: 18px; color: var(--faint); line-height: 1; }
+
+.cpa-card {
+  display: block; margin: 20px 0 16px; padding: 18px 16px 15px;
+  border: 1px solid var(--rose-line); border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--rose-soft) 0%, var(--bg) 78%);
+  text-decoration: none; color: inherit;
+}
+.cpa-tag { display: block; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--rose); }
+.cpa-head { display: block; font-size: 12.5px; color: var(--muted); margin: 7px 0 3px; }
+.cpa-title { display: block; font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.cpa-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; margin: 7px 0 12px; }
+.cpa-cta {
+  display: block; text-align: center; font-size: 14px; font-weight: 800;
+  color: #fff; background: var(--rose); border-radius: 12px; padding: 12px;
+}
+.cpa-note { display: block; font-size: 10.5px; color: var(--faint); line-height: 1.65; margin-top: 10px; }
 
 /* ---------- 공유 · 바닥 ---------- */
 .share-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 4px 0 16px; }
@@ -669,30 +701,8 @@ body.ads-on .ad-slot { display: block; }
 .mc-heat i { width: 11px; height: 3px; border-radius: 2px; background: var(--line); opacity: 1; }
 .mc-heat i.on { background: var(--rose); }
 
-/* ---------- 쿠팡 블록 ---------- */
-.coupang-block {
-  display: none; margin-top: 18px; padding: 16px 15px 15px;
-  border: 1px solid var(--line); border-radius: 16px;
-  background: var(--bg-soft);
-}
-body.ads-on .coupang-block { display: block; }
-.cp-kicker { font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--rose); margin-bottom: 6px; }
-.coupang-head { font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--ink-2); margin-bottom: 12px; }
-.coupang-head b { color: var(--rose-d); }
-.cp-list { display: grid; gap: 8px; margin-bottom: 12px; }
-.cp-item { display: flex; gap: 11px; align-items: flex-start; padding: 11px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-2); }
-.cp-thumb { flex: 0 0 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; font-size: 19px; font-weight: 800; border: 1px solid var(--line-2); }
-.cp-thumb.el0 { background: var(--els0); color: var(--el0); }
-.cp-thumb.el1 { background: var(--els1); color: var(--el1); }
-.cp-thumb.el2 { background: var(--els2); color: var(--el2); }
-.cp-thumb.el3 { background: var(--els3); color: var(--el3); }
-.cp-thumb.el4 { background: var(--els4); color: var(--el4); }
-.cp-body { min-width: 0; }
-.cp-name { font-size: 13.5px; font-weight: 700; line-height: 1.4; margin-bottom: 2px; }
-.cp-body p { margin: 0 0 4px; line-height: 1.6; }
-.cp-tag { font-size: 10.5px; color: var(--faint); font-weight: 600; }
-.cp-notice { font-size: 10.5px; color: var(--faint); line-height: 1.7; margin: 9px 0 0; }
-.coupang-block .affiliate { margin-top: 2px; background: var(--card); }
+/* ---------- 쿠팡 카드 공통 고지문 ---------- */
+.cp-notice { font-size: 10.5px; color: var(--faint); line-height: 1.7; margin: 11px 0 0; }
 
 /* ---------- 내 사주 맞춤 로또번호 ---------- */
 .sec.feature { margin: 0 0 16px; }
@@ -1034,7 +1044,6 @@ details.more .block:last-child { margin-bottom: 0; }
 <div class="wrap">
   <div class="topbar">
     <div class="brand"><span class="dot" aria-hidden="true"></span>광화문 이마 신도령<em>2027</em></div>
-    <button id="adToggle" type="button" aria-pressed="true">광고 자리 ON</button>
   </div>
 
   <section class="hero">
@@ -1105,25 +1114,58 @@ details.more .block:last-child { margin-bottom: 0; }
       · 비워 두면 카카오 SDK를 쓰지 않고, 휴대폰 공유창 → (없으면) 결과+링크 복사로
         자동 전환됩니다. 지금 그대로도 「카카오톡 공유하기」 버튼은 정상 동작합니다.
 
-   ② cpaLink : 결과 중간 "CPA · 운세 상담 / 보험료 계산" 배너의 목적지 링크
+   ② cpaLink : 결과 하단 「개인회생·파산 상담」 배너의 목적지 링크 (애드팟 캠페인 홍보 URL)
 
-   ③ coupangLinks : "쿠팡에서 ○○ 기운 아이템 보기" 버튼의 쿠팡파트너스 딥링크
-      키는 오행별(el0 목 · el1 화 · el2 토 · el3 금 · el4 수) 또는 default.
-      예) coupangLinks: { default: 'https://link.coupang.com/a/abcd1234' }
+   ③ coupangBest : 로또 번호 아래 「지금 제일 많이 담는 12월 생활템」 카드에 들어가는
+      쿠팡파트너스 단축 링크 5종. name 은 실제 쿠팡 상품명, price 는 파트너스 링크 기준 판매가.
    ============================================================ */
 var SITE_CONFIG = {
   kakaoJsKey: '',   // ← 카카오 JavaScript 키 (비워두면 공유창/복사 폴백)
 
-  cpaLink: '',      // ← CPA 배너 링크
+  cpaLink: 'https://xednnnln.adpt.kr',   // ← 제일법무사 개인회생·파산 CPA (애드팟, 40,000원)
 
-  coupangLinks: {   // ← 쿠팡파트너스 딥링크 (비워두면 예시 안내만 표시)
-    // default: 'https://link.coupang.com/a/...',
-    // el0: 'https://link.coupang.com/a/...',   // 목(木)
-    // el1: '...',                              // 화(火)
-    // el2: '...',                              // 토(土)
-    // el3: '...',                              // 금(金)
-    // el4: '...'                               // 수(水)
-  }
+  coupangBest: [   // ← 쿠팡파트너스 인기 생활템 5종 (2026-12-06 기준 확인)
+    {
+      emoji: '🍊',
+      name: '귤탐 당도선별 11Brix 감귤, 2kg(로열과), 1개',
+      tag: '로켓프레시 · 겨울 제철',
+      review: '152,000',
+      price: 11990, oldPrice: 20900, off: 42,
+      url: 'https://link.coupang.com/a/jfWf8Filsi'
+    },
+    {
+      emoji: '🥬',
+      name: '종가 포기김치, 4kg, 1개',
+      tag: '로켓프레시 · 김장철',
+      review: '98,900',
+      price: 39050, oldPrice: 42900, off: 8,
+      url: 'https://link.coupang.com/a/jfWmxT35l6'
+    },
+    {
+      emoji: '💧',
+      name: '탐사 샘물, 2L, 12개',
+      tag: '매일 마시는 생수',
+      review: '621,000',
+      price: 5590, oldPrice: 9980, off: 43,
+      url: 'https://link.coupang.com/a/jfWpju3qNM'
+    },
+    {
+      emoji: '🔥',
+      name: '해피데이 따뜻해 포켓용 핫팩 100g, 40개',
+      tag: '겨울 필수템',
+      review: '87,800',
+      price: 14800, oldPrice: 0, off: 0,
+      url: 'https://link.coupang.com/a/jfWru16hk4'
+    },
+    {
+      emoji: '🧻',
+      name: '크리넥스 천연펄프 데코 & 소프트 3겹 화장지, 30m, 24롤',
+      tag: '생활 필수품',
+      review: '',
+      price: 19490, oldPrice: 0, off: 0,
+      url: 'https://link.coupang.com/a/jfWuNjswcm'
+    }
+  ]
 };
 
 </script>
@@ -2647,27 +2689,6 @@ var SITE_CONFIG = {
     var chips = [
       ['색', e.color], ['방향', e.dir], ['숫자', e.num], ['맛', e.taste]
     ].map(function (c) { return '<span class="chip"><b>' + c[0] + '</b>' + c[1] + '</span>'; }).join('');
-    var products = [
-      { el: lack, name: e.shop, why: '부족한 ' + easy.n + ' 기운을 채우는 ' + e.color + ' 계열 소품이에요.' },
-      { el: lack, name: e.food + ' · 먹어서 채우기', why: '먹는 것에서도 ' + easy.n + ' 기운을 채울 수 있어요.' }
-    ];
-    if (over) products.push({ el: s.maxEl, name: over.item, why: elName(s.maxEl) + ' 기운이 강할 땐 ' + over.color + ' 계열을 줄이세요.' });
-
-    var prodHtml = products.slice(0, 2).map(function (p) {
-      return '<div class="cp-item">' +
-        '<div class="cp-thumb ' + elClass(p.el) + '">' + S.EL_HAN[p.el] + '</div>' +
-        '<div class="cp-body"><div class="cp-name">' + p.name + '</div><p class="body sm">' + p.why + '</p>' +
-        '<span class="cp-tag">' + elName(p.el) + ' 기운 보완 아이템</span></div>' +
-        '</div>';
-    }).join('');
-
-    var affUrl = couponUrl(lack);
-    var affHtml = affUrl
-      ? '<a class="affiliate" href="' + attrUrl(affUrl) + '" target="_blank" rel="noopener sponsored">' +
-          '<span>쿠팡에서 ' + easy.n + ' 기운 아이템 보기</span><em>쿠팡 파트너스</em></a>'
-      : '<button class="affiliate" type="button" data-aff="1">' +
-          '<span>쿠팡에서 ' + easy.n + ' 기운 아이템 보기</span><em>파트너스 링크 자리</em>' +
-        '</button>';
 
     return '<div class="lucky-card">' +
       '<div class="lucky-top">' +
@@ -2689,28 +2710,50 @@ var SITE_CONFIG = {
         '<div class="ld"><span class="mini-k">먹으면 좋아요</span>' + e.food + '</div>' +
       '</div>' +
       (over ? '<p class="body sm dim">반대로 <b>' + elName(s.maxEl) + ' 기운</b>이 강하니 ' + over.color + ' 계열은 줄이세요.</p>' : '') +
-      '</div>' +
-      '<div class="coupang-block ad-zone">' +
-        '<div class="cp-kicker">부족한 오행 소장템 추천</div>' +
-        '<div class="coupang-head"><b>' + easy.n + '</b> 기운을 채워 주는 소장템 하나 어떠세요?</div>' +
-        '<div class="cp-list">' + prodHtml + '</div>' +
-        affHtml +
-        '<p class="cp-notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 위 상품 링크는 쿠팡 파트너스 딥링크로 교체할 자리입니다.</p>' +
       '</div>';
   }
 
-  function adSlot(kind) {
-    if (kind === 'mid') {
-      return '<div class="ad-slot ad-zone"><div class="ad-kicker">AD</div><div class="ad-main">애드센스 · 300×250</div><div class="ad-sub">결과 중간 삽입 위치</div></div>';
-    }
-    if (kind === 'cpa') {
-      var cpaUrl = safeUrl(siteConfig().cpaLink);
-      if (cpaUrl) {
-        return '<a class="ad-slot slim ad-zone ad-link" id="cpaSlot" href="' + attrUrl(cpaUrl) + '" target="_blank" rel="noopener sponsored"><div class="ad-kicker">AD</div><div class="ad-main">운세 상담 / 보험료 계산</div><div class="ad-sub">자세히 보기 →</div></a>';
-      }
-      return '<div class="ad-slot slim ad-zone"><div class="ad-kicker">AD</div><div class="ad-main">CPA · 운세 상담 / 보험료 계산 배너</div><div class="ad-sub">전환형 광고 자리</div></div>';
-    }
-    return '<div class="ad-slot ad-zone"><div class="ad-kicker">AD</div><div class="ad-main">애드센스 · 336×280</div><div class="ad-sub">결과 하단 · 스크롤 끝 위치</div></div>';
+  /* ---------------- 쿠팡 파트너스 · 지금 제일 많이 담는 생활템 ---------------- */
+  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+
+  function renderCoupangBest() {
+    var list = siteConfig().coupangBest || [];
+    if (!list.length) return '';
+    var rows = list.map(function (p) {
+      var off = p.off ? '<em class="bp-off">' + p.off + '%</em>' : '';
+      var old = p.oldPrice ? '<s class="bp-old">' + won(p.oldPrice) + '</s>' : '';
+      var meta = [p.tag, p.review ? '구매평 ' + p.review + '개' : ''].filter(Boolean).join(' · ');
+      return '<a class="bp-item" href="' + attrUrl(p.url) + '" target="_blank" rel="noopener sponsored">' +
+        '<span class="bp-thumb" aria-hidden="true">' + p.emoji + '</span>' +
+        '<span class="bp-body">' +
+          '<span class="bp-name">' + p.name + '</span>' +
+          '<span class="bp-meta">' + meta + '</span>' +
+          '<span class="bp-price">' + off + '<b>' + won(p.price) + '</b>' + old + '</span>' +
+        '</span>' +
+        '<span class="bp-go" aria-hidden="true">›</span>' +
+        '</a>';
+    }).join('');
+
+    return '<section class="sec best-card">' +
+      '<div class="sec-head"><span class="best-emoji" aria-hidden="true">🛍️</span><h3 class="sec-title">지금 제일 많이 담는 12월 생활템</h3></div>' +
+      '<p class="best-sub">2027 재물운 받은 김에, 요즘 쿠팡에서 가장 많이 팔리는 생활템만 모았어요.</p>' +
+      '<div class="bp-list">' + rows + '</div>' +
+      '<p class="cp-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·할인은 2026-12-06 쿠팡 기준이며 달라질 수 있어요.</p>' +
+      '</section>';
+  }
+
+  /* ---------------- 제일법무사 개인회생·파산 CPA ---------------- */
+  function renderCpaBanner() {
+    var url = safeUrl(siteConfig().cpaLink);
+    if (!url) return '';
+    return '<a class="cpa-card" id="cpaSlot" href="' + attrUrl(url) + '" target="_blank" rel="noopener sponsored">' +
+      '<span class="cpa-tag">AD · 개인회생·파산</span>' +
+      '<span class="cpa-head">2027년 돈 걱정, 혼자 안고 있지 마세요</span>' +
+      '<span class="cpa-title">개인회생 · 파산 상담 신청</span>' +
+      '<span class="cpa-desc">채무 2천만원 이상·35세 이상이라면, 지금 상황에서 가능한 방법부터 확인해 보세요.</span>' +
+      '<span class="cpa-cta">제일법무사 상담 신청하기 →</span>' +
+      '<span class="cpa-note">광고 · 소득이 없는 무직자와 기초생활수급자는 신청이 어려울 수 있고, 진행 결과는 개인 상황에 따라 다릅니다.</span>' +
+      '</a>';
   }
 
   /* ---------------- 결과 전체 ---------------- */
@@ -2719,23 +2762,22 @@ var SITE_CONFIG = {
     html += renderHead(s);
     html += renderHero(s);
     html += renderLottoSection(s);
+    html += renderCoupangBest();
     html += renderChar(s);
 
     html += '<div class="result-cols">';
     html += '<div class="col-a">' +
       section('01', '사주 여덟 글자', renderPillars(s) + renderSip(s)) +
-      section('02', '오행 밸런스', renderElements(s)) +
-      adSlot('mid') + '</div>';
+      section('02', '오행 밸런스', renderElements(s)) + '</div>';
     html += '<div class="col-b">' +
       section('03', '나의 일주', renderIlju(s)) +
       section('04', '2027년은 어떤 해?', renderSeun(s)) +
-      adSlot('cpa') +
       section('05', '2027 돈 달력', renderMonths(s)) +
       section('06', '10년 큰 흐름', renderDaeun(s)) + '</div>';
     html += '</div>';
 
     html += section('07', '부족한 기운 채우기', renderLucky(s));
-    html += adSlot('bottom');
+    html += renderCpaBanner();
 
     html += '<div class="share-row">' +
       '<button class="primary" id="btnCard" type="button">결과 이미지 저장 · PNG<small>1080×1350 카드로 저장/공유</small></button>' +
@@ -2903,10 +2945,6 @@ var SITE_CONFIG = {
     });
   }
 
-  function couponUrl(elIdx) {
-    var links = siteConfig().coupangLinks || {};
-    return safeUrl(links['el' + elIdx]) || safeUrl(links.default);
-  }
   function attrUrl(u) { return String(u).replace(/&/g, '&amp;').replace(/"/g, '%22'); }
   function toast(msg) {
     var t = $('#toast');
@@ -3229,27 +3267,10 @@ var SITE_CONFIG = {
     } catch (e) { }
   }
 
-  function initAds() {
-    var on = true;
-    try { on = localStorage.getItem('saju.ads') !== '0'; } catch (e) { }
-    document.body.classList.toggle('ads-on', on);
-    var btn = $('#adToggle');
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.textContent = on ? '광고 자리 ON' : '광고 자리 OFF';
-    btn.addEventListener('click', function () {
-      on = !on;
-      document.body.classList.toggle('ads-on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.textContent = on ? '광고 자리 ON' : '광고 자리 OFF';
-      try { localStorage.setItem('saju.ads', on ? '1' : '0'); } catch (e) { }
-    });
-  }
-
   try { if (window.history && 'scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
 
   document.addEventListener('DOMContentLoaded', function () {
     fillSelects();
-    initAds();
     $('#fYear').addEventListener('change', updateDays);
     $('#fMonth').addEventListener('change', updateDays);
     $('#sajuForm').addEventListener('submit', function (e) {
