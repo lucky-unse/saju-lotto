@@ -413,42 +413,87 @@ select:focus, input:focus { outline: none; border-color: var(--rose); box-shadow
 }
 .affiliate em { font-style: normal; font-size: 11px; font-weight: 500; color: var(--faint); letter-spacing: .01em; }
 
-/* ---------- 광고 카드 (쿠팡 파트너스 · 제일법무사 CPA) ---------- */
-.best-card {
-  margin: 22px 0 18px; padding: 18px 16px 15px;
-  border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--bg); box-shadow: var(--shadow);
+/* ---------- 광고: 쿠팡 파트너스 (중간 띠 · 하단 레일) ---------- */
+.ad-tag {
+  flex: 0 0 auto; display: inline-block;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .1em;
+  color: var(--muted); background: var(--bg-soft-2);
+  border-radius: 5px; padding: 2px 5px; line-height: 1.3;
 }
-.best-card .sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.best-card .best-emoji { font-size: 18px; line-height: 1; }
-.best-card .sec-title { font-size: 16.5px; margin: 0; }
-.best-sub { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 0 0 14px; }
-.bp-list { display: grid; gap: 8px; }
-.bp-item {
-  display: flex; align-items: center; gap: 11px;
-  padding: 10px 11px; border-radius: 14px;
-  border: 1px solid var(--line-2); background: var(--bg-soft);
+
+/* 중간: 2열 미니 카드 */
+.ad-strip {
+  margin: 4px 0 20px; padding: 13px 13px 12px;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+}
+.as-head { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+.as-title { font-size: 12.5px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.01em; }
+.as-src { margin-left: auto; font-size: 10px; color: var(--faint); letter-spacing: .01em; }
+.as-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.as-card {
+  display: flex; align-items: center; gap: 9px; min-width: 0;
+  padding: 8px; border-radius: 13px;
+  border: 1px solid var(--line-2); background: var(--card);
   text-decoration: none; color: inherit;
-  transition: border-color .15s ease, background .15s ease;
+  transition: border-color .15s ease, transform .12s ease;
 }
-.bp-item:hover { border-color: var(--rose-line); background: var(--rose-soft); }
-.bp-thumb {
-  flex: 0 0 42px; height: 42px; border-radius: 12px;
-  display: grid; place-items: center; font-size: 20px;
-  background: var(--bg); border: 1px solid var(--line-2);
+.as-card:hover { border-color: var(--rose-line); }
+.as-card:active { transform: translateY(1px); }
+.as-img {
+  flex: 0 0 48px; width: 48px; height: 48px; border-radius: 9px;
+  object-fit: cover; background: var(--bg-soft-2);
 }
-.bp-body { min-width: 0; flex: 1 1 auto; display: block; }
-.bp-name {
-  display: block; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--ink);
+.as-body { min-width: 0; flex: 1 1 auto; display: block; }
+.as-name {
+  display: -webkit-box; font-size: 11px; font-weight: 600; line-height: 1.32; color: var(--ink);
+  letter-spacing: -0.02em;
+  overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  min-height: 2.64em;
+}
+.as-price { display: flex; align-items: baseline; gap: 4px; margin-top: 2px; white-space: nowrap; }
+.as-price .pr-off { font-size: 10.5px; }
+.as-price .pr-now { font-size: 12.5px; }
+
+/* 가격 표기 공통 */
+.pr-off { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--rose); letter-spacing: -0.02em; }
+.pr-now { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pr-old { font-size: 10.5px; color: var(--faint); font-weight: 500; }
+
+/* 하단: 가로 스크롤 레일 */
+.shop-block { margin: 22px 0 6px; }
+.sb-head { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; }
+.sb-title { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.sb-rail {
+  display: flex; gap: 10px; overflow-x: auto;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 6px; margin: 0 -2px;
+  scrollbar-width: none;
+}
+.sb-rail::-webkit-scrollbar { display: none; }
+.sb-card {
+  flex: 0 0 45%; max-width: 172px; scroll-snap-align: start;
+  display: block; padding: 8px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--card);
+  text-decoration: none; color: inherit;
+  transition: border-color .15s ease, transform .12s ease;
+}
+.sb-card:hover { border-color: var(--rose-line); }
+.sb-card:active { transform: translateY(1px); }
+.sb-shot {
+  display: block; border-radius: 12px; overflow: hidden;
+  background: var(--bg-soft-2); aspect-ratio: 1 / 1;
+}
+.sb-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sb-name {
+  display: block; margin: 8px 1px 0;
+  font-size: 12px; font-weight: 600; line-height: 1.38; color: var(--ink);
   overflow: hidden; text-overflow: ellipsis; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  min-height: 2.76em;
 }
-.bp-meta { display: block; font-size: 10.5px; color: var(--faint); margin: 3px 0 2px; }
-.bp-price { display: flex; align-items: baseline; gap: 6px; }
-.bp-price b { font-size: 13.5px; font-weight: 800; color: var(--rose-d); letter-spacing: -0.01em; }
-.bp-off { font-style: normal; font-size: 12px; font-weight: 800; color: var(--rose); }
-.bp-old { font-size: 11px; color: var(--faint); }
-.bp-go { flex: 0 0 auto; font-size: 18px; color: var(--faint); line-height: 1; }
+.sb-price { display: flex; align-items: baseline; gap: 4px; margin: 5px 1px 2px; }
+.sb-price .pr-now { font-size: 14px; }
 
 .cpa-card {
   display: block; margin: 20px 0 16px; padding: 18px 16px 15px;
@@ -702,7 +747,7 @@ select:focus, input:focus { outline: none; border-color: var(--rose); box-shadow
 .mc-heat i.on { background: var(--rose); }
 
 /* ---------- 쿠팡 카드 공통 고지문 ---------- */
-.cp-notice { font-size: 11.5px; color: var(--muted); line-height: 1.75; margin: 12px 0 0; }
+.cp-notice { font-size: 10.5px; color: var(--faint); line-height: 1.7; margin: 10px 2px 0; letter-spacing: -0.01em; }
 .cp-notice b { color: var(--ink-2); font-weight: 700; }
 
 /* ---------- 내 사주 맞춤 로또번호 ---------- */
@@ -1117,52 +1162,60 @@ details.more .block:last-child { margin-bottom: 0; }
 
    ② cpaLink : 결과 하단 「개인회생·파산 상담」 배너의 목적지 링크 (애드팟 캠페인 홍보 URL)
 
-   ③ coupangBest : 로또 번호 아래 「지금 제일 많이 담는 12월 생활템」 카드에 들어가는
-      쿠팡파트너스 단축 링크 5종. name 은 실제 쿠팡 상품명, price 는 파트너스 링크 기준 판매가.
+   ③ coupangBest : 쿠팡파트너스 상품 5종.
+      · group 'fresh'  → 결과 중간 「12월 제철」 2열 미니 카드
+      · group 'living' → 결과 하단 「겨울 생활템」 가로 스크롤 카드
+      · name 은 카드에 들어갈 짧은 상품명, price/oldPrice/off 는 2026-12-06 쿠팡 상품 페이지 기준.
+      · img 는 build.py 가 160×160 WebP data URI 로 인라인합니다(__IMG_키__).
    ============================================================ */
 var SITE_CONFIG = {
   kakaoJsKey: '',   // ← 카카오 JavaScript 키 (비워두면 공유창/복사 폴백)
 
   cpaLink: 'https://xednnnln.adpt.kr',   // ← 제일법무사 개인회생·파산 CPA (애드팟, 40,000원)
 
-  coupangBest: [   // ← 쿠팡파트너스 인기 생활템 5종 (2026-12-06 기준 확인)
+  coupangBest: [
     {
-      emoji: '🍊',
-      name: '귤탐 당도선별 11Brix 감귤, 2kg(로열과), 1개',
-      tag: '로켓프레시 · 겨울 제철',
-      review: '152,000',
+      key: 'gyul', group: 'fresh',
+      img: 'data:image/webp;base64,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',
+      name: '귤탐 당도선별 감귤 2kg',
+      sub: '로열과',
+      review: '152,002',
       price: 11990, oldPrice: 20900, off: 42,
       url: 'https://link.coupang.com/a/jfWf8Filsi'
     },
     {
-      emoji: '🥬',
-      name: '종가 포기김치, 4kg, 1개',
-      tag: '로켓프레시 · 김장철',
-      review: '98,900',
-      price: 39050, oldPrice: 42900, off: 8,
+      key: 'kimchi', group: 'fresh',
+      img: 'data:image/webp;base64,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',
+      name: '종가 포기김치 4kg',
+      sub: '쿠폰 적용가',
+      review: '98,921',
+      price: 37530, oldPrice: 42900, off: 12,
       url: 'https://link.coupang.com/a/jfWmxT35l6'
     },
     {
-      emoji: '💧',
-      name: '탐사 샘물, 2L, 12개',
-      tag: '매일 마시는 생수',
-      review: '621,000',
+      key: 'water', group: 'living',
+      img: 'data:image/webp;base64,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',
+      name: '탐사 샘물 2L × 12병',
+      sub: '',
+      review: '621,184',
       price: 5590, oldPrice: 9980, off: 43,
       url: 'https://link.coupang.com/a/jfWpju3qNM'
     },
     {
-      emoji: '🔥',
-      name: '해피데이 따뜻해 포켓용 핫팩 100g, 40개',
-      tag: '겨울 필수템',
-      review: '87,800',
+      key: 'hotpack', group: 'living',
+      img: 'data:image/webp;base64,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',
+      name: '해피데이 포켓용 핫팩 100g × 40',
+      sub: '',
+      review: '87,847',
       price: 14800, oldPrice: 0, off: 0,
       url: 'https://link.coupang.com/a/jfWru16hk4'
     },
     {
-      emoji: '🧻',
-      name: '크리넥스 천연펄프 데코 & 소프트 3겹 화장지, 30m, 24롤',
-      tag: '생활 필수품',
-      review: '',
+      key: 'tissue', group: 'living',
+      img: 'data:image/webp;base64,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',
+      name: '크리넥스 데코&소프트 3겹 24롤',
+      sub: '30m',
+      review: '3,038',
       price: 19490, oldPrice: 0, off: 0,
       url: 'https://link.coupang.com/a/jfWuNjswcm'
     }
@@ -2717,29 +2770,48 @@ var SITE_CONFIG = {
   /* ---------------- 쿠팡 파트너스 · 지금 제일 많이 담는 생활템 ---------------- */
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
 
-  function renderCoupangBest() {
-    var list = siteConfig().coupangBest || [];
+  function priceParts(p, withOld) {
+    var off = p.off ? '<em class="pr-off">' + p.off + '%</em>' : '';
+    var old = withOld && p.oldPrice ? '<s class="pr-old">' + won(p.oldPrice) + '</s>' : '';
+    return off + '<b class="pr-now">' + won(p.price) + '</b>' + old;
+  }
+
+  /* 결과 중간 — 요약 뒤에 붙는 2열 미니 카드 (높이 부담 없음) */
+  function renderAdStrip() {
+    var list = (siteConfig().coupangBest || []).filter(function (p) { return p.group === 'fresh'; });
     if (!list.length) return '';
-    var rows = list.map(function (p) {
-      var off = p.off ? '<em class="bp-off">' + p.off + '%</em>' : '';
-      var old = p.oldPrice ? '<s class="bp-old">' + won(p.oldPrice) + '</s>' : '';
-      var meta = [p.tag, p.review ? '구매평 ' + p.review + '개' : ''].filter(Boolean).join(' · ');
-      return '<a class="bp-item" href="' + attrUrl(p.url) + '" target="_blank" rel="noopener sponsored">' +
-        '<span class="bp-thumb" aria-hidden="true">' + p.emoji + '</span>' +
-        '<span class="bp-body">' +
-          '<span class="bp-name">' + p.name + '</span>' +
-          '<span class="bp-meta">' + meta + '</span>' +
-          '<span class="bp-price">' + off + '<b>' + won(p.price) + '</b>' + old + '</span>' +
+    var cards = list.map(function (p) {
+      return '<a class="as-card" href="' + attrUrl(p.url) + '" target="_blank" rel="noopener sponsored">' +
+        '<img class="as-img" src="' + p.img + '" width="52" height="52" alt="" loading="lazy" decoding="async">' +
+        '<span class="as-body">' +
+          '<span class="as-name">' + p.name + '</span>' +
+          '<span class="as-price">' + priceParts(p, false) + '</span>' +
         '</span>' +
-        '<span class="bp-go" aria-hidden="true">›</span>' +
         '</a>';
     }).join('');
+    return '<section class="ad-strip" aria-label="광고 · 쿠팡 파트너스">' +
+      '<div class="as-head"><span class="ad-tag">AD</span><span class="as-title">12월 제철 장보기</span>' +
+        '<span class="as-src">쿠팡 파트너스</span></div>' +
+      '<div class="as-grid">' + cards + '</div>' +
+      '</section>';
+  }
 
-    return '<section class="sec best-card">' +
-      '<div class="sec-head"><span class="best-emoji" aria-hidden="true">🛍️</span><h3 class="sec-title">지금 제일 많이 담는 12월 생활템</h3></div>' +
-      '<p class="best-sub">2027 재물운 받은 김에, 요즘 쿠팡에서 가장 많이 팔리는 생활템만 모았어요.</p>' +
-      '<div class="bp-list">' + rows + '</div>' +
-      '<p class="cp-notice"><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 가격·할인은 2026-12-06 쿠팡 기준이고 달라질 수 있어요.</p>' +
+  /* 결과 하단 — 콘텐츠가 끝난 뒤 가로 스크롤 상품 카드 */
+  function renderShopRail() {
+    var list = (siteConfig().coupangBest || []).filter(function (p) { return p.group === 'living'; });
+    if (!list.length) return '';
+    var cards = list.map(function (p) {
+      return '<a class="sb-card" href="' + attrUrl(p.url) + '" target="_blank" rel="noopener sponsored">' +
+        '<span class="sb-shot"><img src="' + p.img + '" width="96" height="96" alt="' + p.name.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async"></span>' +
+        '<span class="sb-name">' + p.name + '</span>' +
+        '<span class="sb-price">' + priceParts(p, true) + '</span>' +
+        '</a>';
+    }).join('');
+    return '<section class="shop-block" aria-label="광고 · 쿠팡 파트너스">' +
+      '<div class="sb-head"><span class="sb-title">겨울 생활템, 많이 담는 순</span>' +
+        '<span class="ad-tag">AD</span></div>' +
+      '<div class="sb-rail">' + cards + '</div>' +
+      '<p class="cp-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 2026-12-06 기준이며 달라질 수 있어요.</p>' +
       '</section>';
   }
 
@@ -2763,8 +2835,8 @@ var SITE_CONFIG = {
     html += renderHead(s);
     html += renderHero(s);
     html += renderLottoSection(s);
-    html += renderCoupangBest();
     html += renderChar(s);
+    html += renderAdStrip();
 
     html += '<div class="result-cols">';
     html += '<div class="col-a">' +
@@ -2778,6 +2850,7 @@ var SITE_CONFIG = {
     html += '</div>';
 
     html += section('07', '부족한 기운 채우기', renderLucky(s));
+    html += renderShopRail();
     html += renderCpaBanner();
 
     html += '<div class="share-row">' +
