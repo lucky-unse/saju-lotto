@@ -2648,7 +2648,7 @@ var SITE_CONFIG = {
       ['색', e.color], ['방향', e.dir], ['숫자', e.num], ['맛', e.taste]
     ].map(function (c) { return '<span class="chip"><b>' + c[0] + '</b>' + c[1] + '</span>'; }).join('');
     var products = [
-      { el: lack, name: e.shop, why: easy.money + ' — ' + e.why },
+      { el: lack, name: e.shop, why: '부족한 ' + easy.n + ' 기운을 채우는 ' + e.color + ' 계열 소품이에요.' },
       { el: lack, name: e.food + ' · 먹어서 채우기', why: '먹는 것에서도 ' + easy.n + ' 기운을 채울 수 있어요.' }
     ];
     if (over) products.push({ el: s.maxEl, name: over.item, why: elName(s.maxEl) + ' 기운이 강할 땐 ' + over.color + ' 계열을 줄이세요.' });
