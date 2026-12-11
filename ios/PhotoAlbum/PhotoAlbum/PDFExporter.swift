@@ -79,7 +79,7 @@ enum PDFExporter {
             }
 
             let countRect = CGRect(x: 0, y: 540, width: pageSide, height: 24)
-            drawText("\(page.ids.count)장의 순간", in: countRect, font: .systemFont(ofSize: 14, weight: .semibold), color: soft, alignment: .center)
+            drawText("\(year)년의 순간들", in: countRect, font: .systemFont(ofSize: 14, weight: .semibold), color: soft, alignment: .center)
             return
         }
 

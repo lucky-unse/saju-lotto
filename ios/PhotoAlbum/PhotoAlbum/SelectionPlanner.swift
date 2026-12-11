@@ -129,6 +129,14 @@ enum SelectionPlanner {
         let pattern = [1, 2, 3, 4, 2, 3]
         for month in grouped.keys.sorted() {
             let list = (grouped[month] ?? []).sorted { $0.creationDate < $1.creationDate }
+            guard !list.isEmpty else { continue }
+
+            // 그 달에 4장 이하로 남으면 한 페이지에 모아 담아요.
+            if list.count <= 4 {
+                pages.append(AlbumPage(month: month, ids: list.map { $0.id }, isCover: false))
+                continue
+            }
+
             var cursor = 0
             var step = 0
             while cursor < list.count {

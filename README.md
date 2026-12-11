@@ -19,7 +19,28 @@
 - **직접 고르기**: 전체 그리드에서 캡처·문서 배지를 보며 원하는 사진을 넣고 뺄 수 있어요
 - **앨범 미리보기**: 표지 + 1·2·3·4장 페이지 자동 레이아웃, 좌우 스와이프, 월 캡션
 - **PDF 내보내기**: 정방형 21cm(595.28pt) 포토북 규격, 사진은 1200px 축소본으로 그려서 메모리 절약
-- 진행률 표시, iCloud 사진은 네트워크에서 내려받아 분석
+- 진행률 표시, 사진은 6장씩 묶어 동시에 분석(570장이면 수십 초), iCloud 사진은 네트워크에서 내려받아 분석
+
+## 검증한 것 / 못 한 것
+
+이 작업 환경은 리눅스라 Xcode·iOS SDK·SwiftUI·PhotoKit이 없어요. 그래서 실제 빌드 대신 아래까지 확인했습니다.
+
+| 항목 | 방법 | 결과 |
+|---|---|---|
+| 전체 소스 구문 | Swift 6.0.3 툴체인 `swiftc -parse` (16개 파일) | 통과 (오류 0) |
+| 추천 로직 타입 검사 | `Models.swift` + `SelectionPlanner.swift`를 셰임과 합쳐 `swiftc -typecheck` | 통과 |
+| 추천·페이지 수치 | 같은 합본을 `swift`로 실행, 42개 검사 (`tools/verify/run.sh`) | 42/42 통과 |
+| TaskGroup 배치 패턴 | 같은 구조를 축약해 `swiftc -typecheck -swift-version 5` | 통과 |
+| PhotoKit·PDF API 이름 | Apple 문서로 시그니처 대조 (`burstIdentifier`, `.photoScreenshot`, `writePDF(to:withActions:)`, `documentInfo`) | 일치 |
+| Info.plist·project.yml·에셋 JSON | `plistlib`·`yaml`·`json` 파싱, 쓰기 권한 키 없음 확인 | 통과 |
+| 실제 Xcode 빌드 | 불가 (macOS 러너 권한 없음) | **미확인** |
+| 시뮬레이터 화면·PhotoKit 실동작 | 불가 | **미확인** |
+
+검증 스크립트:
+
+```bash
+SWIFTC=swiftc SWIFT=swift ./tools/verify/run.sh
+```
 
 ## 계정 없이 안 되는 것 (다음 단계)
 
@@ -56,6 +77,10 @@ xcodebuild -project PhotoAlbum.xcodeproj -scheme PhotoAlbum \
 `.github/workflows/ios-simulator-build.yml` — GitHub Actions `macos-15` 러너에서
 XcodeGen으로 프로젝트를 만들고 시뮬레이터용 빌드를 돌려요. 서명이 필요 없는 `build`만 하고
 `archive`/`export`는 하지 않아요. 워크플로는 `ci/photo-album-ios` 브랜치 push 또는 수동 실행으로만 돌아가요.
+
+> 주의: 현재 연결된 GitHub 앱에 `workflows` 권한이 없어 이 파일은 저장소에 올라가 있지 않아요.
+> 빌드 자동화를 켜려면 이 파일 내용을 저장소의 같은 경로에 한 번 넣어 주면 됩니다(그 뒤로는 push마다 자동 실행).
+> 저장소 생성 권한(`Administration`)도 없어서 전용 저장소는 아직 못 만들었습니다.
 
 ## 다른 저장소로 옮기기
 
@@ -94,6 +119,7 @@ ios/PhotoAlbum/
     SelectionPlanner.swift    장수 배분·추천 이유·페이지 나누기
     PDFExporter.swift         정방형 PDF
     Assets.xcassets           앱 아이콘·강조색
+tools/verify/                 리눅스에서 추천 로직을 실제 실행해 보는 검사(셰임 + 42개 검사 + run.sh)
 ```
 
 ## 권한 문구에 대해

@@ -152,7 +152,7 @@ struct AlbumPageView: View {
             .rotationEffect(.degrees(-2))
             .padding(.top, side * 0.02)
 
-            Text("\(page.ids.count)장의 순간")
+            Text("\(year)년의 순간들")
                 .font(AppFont.caption(side * 0.026))
                 .foregroundStyle(Palette.inkSoft)
         }

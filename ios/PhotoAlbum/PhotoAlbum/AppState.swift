@@ -122,14 +122,35 @@ final class AppState: ObservableObject {
 
         var results: [PhotoCandidate] = []
         results.reserveCapacity(assets.count)
-        for (index, asset) in assets.enumerated() {
-            let candidate = await PhotoAnalyzer.candidate(for: asset)
-            results.append(candidate)
-            progress.done = index + 1
-            if index % 4 == 0 {
-                await Task.yield()
+
+        // 여섯 장씩 묶어 동시에 살펴봐요. 사진이 수천 장이어도 화면이 멈추지 않게
+        // 묶음마다 진행률을 갱신하고 메인 액터에 자리를 내줍니다.
+        let batchSize = 6
+        var start = 0
+        while start < assets.count {
+            let end = min(start + batchSize, assets.count)
+            let batch = Array(assets[start..<end])
+
+            let batchResults = await withTaskGroup(of: PhotoCandidate.self) { group -> [PhotoCandidate] in
+                for asset in batch {
+                    group.addTask {
+                        await PhotoAnalyzer.candidate(for: asset)
+                    }
+                }
+                var collected: [PhotoCandidate] = []
+                for await candidate in group {
+                    collected.append(candidate)
+                }
+                return collected
             }
+
+            results.append(contentsOf: batchResults)
+            progress.done = results.count
+            start = end
+            await Task.yield()
         }
+
+        results.sort { $0.creationDate > $1.creationDate }
 
         progress.stage = .planning
         progress.note = "겹치는 사진을 정리하고 달마다 고르게 나누고 있어요"

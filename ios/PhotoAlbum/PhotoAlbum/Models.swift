@@ -1,8 +1,7 @@
 import Foundation
-import Photos
 
 /// 사진첩에 있는 연도 한 칸.
-struct LibraryYear: Identifiable, Hashable {
+struct LibraryYear: Identifiable, Hashable, Sendable {
     let year: Int
     let count: Int
 
@@ -10,7 +9,7 @@ struct LibraryYear: Identifiable, Hashable {
 }
 
 /// 자동 분류 결과.
-enum PhotoFlag: String, CaseIterable {
+enum PhotoFlag: String, CaseIterable, Sendable {
     case photo = "사진"
     case screenshot = "캡처"
     case document = "문서"
@@ -21,7 +20,7 @@ enum PhotoFlag: String, CaseIterable {
 }
 
 /// 한 장을 살펴본 결과.
-struct PhotoCandidate: Identifiable, Hashable {
+struct PhotoCandidate: Identifiable, Hashable, Sendable {
     let id: String
     var creationDate: Date
     var year: Int
@@ -46,7 +45,7 @@ struct PhotoCandidate: Identifiable, Hashable {
 }
 
 /// 앨범 한 페이지. 1~4장을 담아요.
-struct AlbumPage: Identifiable, Hashable {
+struct AlbumPage: Identifiable, Hashable, Sendable {
     let id: UUID
     let month: Int
     let ids: [String]
@@ -60,7 +59,7 @@ struct AlbumPage: Identifiable, Hashable {
     }
 }
 
-enum SelectionMode: String, CaseIterable, Identifiable {
+enum SelectionMode: String, CaseIterable, Identifiable, Sendable {
     case recommended = "추천대로"
     case manual = "직접 고르기"
 
@@ -74,7 +73,7 @@ enum SelectionMode: String, CaseIterable, Identifiable {
     }
 }
 
-enum ScanStage: Equatable {
+enum ScanStage: Equatable, Sendable {
     case idle
     case reading
     case analyzing
@@ -92,7 +91,7 @@ enum ScanStage: Equatable {
     }
 }
 
-struct ScanProgress: Equatable {
+struct ScanProgress: Equatable, Sendable {
     var stage: ScanStage = .idle
     var done: Int = 0
     var total: Int = 0

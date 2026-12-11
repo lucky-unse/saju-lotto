@@ -6,7 +6,7 @@ struct PhotoFill: View {
     let id: String
     var pixel: CGFloat = 320
 
-    @State private var image: UIImage?
+    @State private var image: UIImage? = nil
 
     var body: some View {
         ZStack {
