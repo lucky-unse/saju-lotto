@@ -169,7 +169,7 @@ struct ReviewView: View {
                 state.openSettings()
             }
             .font(AppFont.caption(11))
-            .bold()
+            .fontWeight(.bold)
         }
         .foregroundStyle(Palette.coralDeep)
         .padding(10)
