@@ -27,7 +27,7 @@ enum PDFExporter {
         format.documentInfo = [
             kCGPDFContextTitle as String: "\(year)년 사진 앨범",
             kCGPDFContextCreator as String: "사진 앨범"
-        ]
+        ] as [String: Any]
         let renderer = UIGraphicsPDFRenderer(bounds: bounds, format: format)
 
         let url = FileManager.default.temporaryDirectory
