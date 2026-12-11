@@ -2,9 +2,14 @@ import SwiftUI
 
 @main
 struct PhotoAlbumApp: App {
+    @StateObject private var state = AppState()
+
     var body: some Scene {
         WindowGroup {
-            Text("사진 앨범")
+            RootView()
+                .environmentObject(state)
+                .preferredColorScheme(.light)
+                .tint(Palette.coral)
         }
     }
 }
