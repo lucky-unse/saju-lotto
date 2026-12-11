@@ -1,0 +1,65 @@
+name: iOS Simulator Build
+
+on:
+  push:
+    branches: [ci/photo-album-ios]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: xcodebuild (simulator)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes | head -20 || true
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        working-directory: ios/PhotoAlbum
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator
+        working-directory: ios/PhotoAlbum
+        run: |
+          set +e
+          xcodebuild \
+            -project PhotoAlbum.xcodeproj \
+            -scheme PhotoAlbum \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build > build.log 2>&1
+          status=$?
+          echo "xcodebuild exit status: $status"
+          echo "--- errors / warnings / result ---"
+          grep -E "error:|warning:|\*\* BUILD" build.log | sort -u | tail -100 || true
+          if [ $status -ne 0 ]; then
+            echo "--- last 120 log lines ---"
+            tail -120 build.log
+            exit $status
+          fi
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ios/PhotoAlbum/build.log
+          retention-days: 7

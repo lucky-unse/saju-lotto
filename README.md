@@ -78,8 +78,9 @@ xcodebuild -project PhotoAlbum.xcodeproj -scheme PhotoAlbum \
 XcodeGen으로 프로젝트를 만들고 시뮬레이터용 빌드를 돌려요. 서명이 필요 없는 `build`만 하고
 `archive`/`export`는 하지 않아요. 워크플로는 `ci/photo-album-ios` 브랜치 push 또는 수동 실행으로만 돌아가요.
 
-> 주의: 현재 연결된 GitHub 앱에 `workflows` 권한이 없어 이 파일은 저장소에 올라가 있지 않아요.
-> 빌드 자동화를 켜려면 이 파일 내용을 저장소의 같은 경로에 한 번 넣어 주면 됩니다(그 뒤로는 push마다 자동 실행).
+> 주의: 현재 연결된 GitHub 앱에 `workflows` 권한이 없어 `.github/workflows/` 아래 파일은 push할 수 없어요.
+> 그래서 같은 내용을 `ci/ios-simulator-build.yml`에 복사해 두었습니다. 빌드 자동화를 켜려면 이 파일 내용을
+> GitHub 저장소의 `.github/workflows/ios-simulator-build.yml`로 한 번 옮겨 주면 됩니다(그 뒤로는 push마다 자동 실행).
 > 저장소 생성 권한(`Administration`)도 없어서 전용 저장소는 아직 못 만들었습니다.
 
 ## 다른 저장소로 옮기기
